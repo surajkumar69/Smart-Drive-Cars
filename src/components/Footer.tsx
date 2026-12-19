@@ -1,6 +1,17 @@
 import Image from "next/image";
-import { Mail, MapPin, MessageCircle } from "lucide-react";
-import { BUSINESS, getWhatsAppUrl, NAV_LINKS } from "@/data/business";
+import { Mail, MapPin, MessageCircle, Star, Users } from "lucide-react";
+import {
+  BUSINESS,
+  FOOTER_TRUST_BADGES,
+  getWhatsAppUrl,
+  NAV_LINKS,
+} from "@/data/business";
+
+const TRUST_ICON_MAP = {
+  MapPin,
+  Users,
+  Star,
+} as const;
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -152,8 +163,29 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Trust Strip */}
+        <div className="mt-12 grid grid-cols-1 gap-4 border border-[#2C2C2C] bg-[#1A1A1A] p-5 sm:grid-cols-3 sm:divide-x sm:divide-[#2C2C2C] sm:gap-0">
+          {FOOTER_TRUST_BADGES.map((badge) => {
+            const Icon = TRUST_ICON_MAP[badge.icon];
+            return (
+              <div
+                key={badge.id}
+                className="flex items-center justify-center gap-3 px-4 py-2 text-center"
+              >
+                <Icon
+                  className="h-4 w-4 shrink-0 text-[#E50914]"
+                  aria-hidden="true"
+                />
+                <span className="text-xs font-bold tracking-[0.12em] text-white uppercase">
+                  {badge.label}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+
         {/* Bottom Copyright Bar */}
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#2C2C2C] pt-8 text-xs text-white/55 sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[#2C2C2C] pt-8 text-xs text-white/55 sm:flex-row sm:items-center">
           <p>
             &copy; {year} {BUSINESS.name}. All rights reserved.
           </p>

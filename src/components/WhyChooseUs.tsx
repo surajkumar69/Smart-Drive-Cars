@@ -1,12 +1,19 @@
 import {
+  CarFront,
   Clock,
+  Headphones,
   MapPin,
   MessageCircle,
   ShieldCheck,
   Sparkles,
   UserCheck,
+  Wallet,
 } from "lucide-react";
-import { BUSINESS, WHY_CHOOSE_FEATURES } from "@/data/business";
+import {
+  BRAND_PROMISE_ITEMS,
+  BUSINESS,
+  WHY_CHOOSE_FEATURES,
+} from "@/data/business";
 
 const ICON_MAP = {
   UserCheck,
@@ -15,6 +22,14 @@ const ICON_MAP = {
   MapPin,
   Sparkles,
   MessageCircle,
+} as const;
+
+const PROMISE_ICON_MAP = {
+  CarFront,
+  UserCheck,
+  ShieldCheck,
+  Wallet,
+  Headphones,
 } as const;
 
 export function WhyChooseUs() {
@@ -70,6 +85,27 @@ export function WhyChooseUs() {
                     {feature.description}
                   </p>
                 </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* 5-Pillar Corporate Promise Bar */}
+        <div className="scroll-reveal mt-10 grid grid-cols-2 divide-y divide-white/10 bg-[#151515] text-white sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-y-0">
+          {BRAND_PROMISE_ITEMS.map((item) => {
+            const Icon = PROMISE_ICON_MAP[item.icon];
+            return (
+              <div
+                key={item.id}
+                className="flex flex-col items-center justify-center gap-2.5 px-4 py-6 text-center"
+              >
+                <Icon
+                  className="h-6 w-6 text-[#E50914]"
+                  aria-hidden="true"
+                />
+                <span className="text-xs font-bold tracking-[0.12em] text-white uppercase">
+                  {item.label}
+                </span>
               </div>
             );
           })}

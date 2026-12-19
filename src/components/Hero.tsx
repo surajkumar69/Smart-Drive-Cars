@@ -36,7 +36,7 @@ export function Hero() {
           <div className="hero-animate flex items-center gap-3">
             <span aria-hidden="true" className="h-[2px] w-10 bg-[#E50914]" />
             <p className="text-xs font-semibold tracking-[0.26em] text-white/90 uppercase">
-              {BUSINESS.name}
+              {BUSINESS.name} &middot; {BUSINESS.serviceArea}
             </p>
           </div>
 
@@ -78,9 +78,11 @@ export function Hero() {
             <CarFront className="h-5 w-5 shrink-0 text-[#E50914]" aria-hidden="true" />
             <div>
               <p className="font-display text-sm font-bold text-white">
-                {VEHICLES.length} Curated Vehicles
+                Self Drive from ₹999/Day
               </p>
-              <p className="text-xs text-white/70">Clear 24-hour rental pricing</p>
+              <p className="text-xs text-white/70">
+                {VEHICLES.length} featured cars &middot; 24-hour rates
+              </p>
             </div>
           </div>
 
@@ -88,9 +90,9 @@ export function Hero() {
             <Clock className="h-5 w-5 shrink-0 text-[#E50914]" aria-hidden="true" />
             <div>
               <p className="font-display text-sm font-bold text-white">
-                6:00 AM – 9:00 PM
+                Drivers from ₹350/Trip
               </p>
-              <p className="text-xs text-white/70">Regular driver service hours</p>
+              <p className="text-xs text-white/70">6:00 AM – 9:00 PM regular hours</p>
             </div>
           </div>
 

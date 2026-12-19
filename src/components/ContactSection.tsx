@@ -116,7 +116,7 @@ export function ContactSection() {
                       {BUSINESS.name}
                     </p>
                     <p className="mt-1 text-xs text-white/60">
-                      Open the verified location pin for directions.
+                      Serving {BUSINESS.serviceArea}. Open the verified location pin for directions.
                     </p>
                   </div>
                 </div>

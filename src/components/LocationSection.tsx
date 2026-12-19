@@ -79,6 +79,7 @@ export function LocationSection() {
               </h2>
 
               <p className="mt-4 text-sm leading-relaxed text-[#525252] sm:text-base">
+                Serving <strong className="font-semibold text-[#151515]">{BUSINESS.serviceArea}</strong>.
                 Access our exact location pin directly on Google Maps for
                 turn-by-turn directions from your phone or desktop.
               </p>

@@ -20,19 +20,38 @@ export interface DriverPackage {
   chargeFormatted: string;
 }
 
+export interface CategoryRate {
+  id: string;
+  category: string;
+  transmission: string;
+  startingFrom: string;
+  upTo: string;
+  filterKey?: VehicleCategory;
+}
+
+export interface DriverTripPackage {
+  id: string;
+  service: string;
+  subtitle: string;
+  startingFrom: string;
+  upTo: string;
+}
+
 export const BUSINESS = {
   name: "Smart Drive Cars",
   legalName: "Smart Drive Cars – Self Drive Cars & Car Driver Services",
   tagline: "Drive Smarter. Go Further.",
   secondaryTagline: "Your Trusted Driver Service Partner.",
+  serviceArea: "Hyderabad Twin Cities",
   heroHeadline: "Your Journey. Your Rules.",
   heroSupportingText:
-    "Experience convenient self-drive car rentals and professional driver services with Smart Drive Cars. Drive smarter and travel further.",
+    "Experience convenient self-drive car rentals and professional driver services with Smart Drive Cars across Hyderabad Twin Cities. Drive smarter and travel further.",
   aboutContent:
-    "Smart Drive Cars provides convenient self-drive car rental options and professional car driver services. Our goal is to make every journey comfortable, reliable and convenient through quality vehicles and dependable service.",
+    "Smart Drive Cars provides convenient self-drive car rental options and professional car driver services across Hyderabad Twin Cities. Our goal is to make every journey comfortable, reliable and convenient through quality vehicles and dependable service.",
   phones: [
     { display: "96529 83332", digits: "9652983332", waNumber: "919652983332", isPrimary: true },
     { display: "96526 83332", digits: "9652683332", waNumber: "919652683332", isPrimary: false },
+    { display: "86886 05849", digits: "8688605849", waNumber: "918688605849", isPrimary: false },
   ],
   defaultWhatsAppNumber: "919652983332",
   defaultWhatsAppMessage: "hello",
@@ -214,6 +233,105 @@ export const DRIVER_TERMS = {
   nightChargeLabel: "Night / Extra Hour Charges",
   nightChargeValue: "₹100 for every extra hour after 9:00 PM",
 } as const;
+
+export const SELF_DRIVE_STARTING_PRICE = "₹999/-";
+
+export const SELF_DRIVE_CATEGORIES: CategoryRate[] = [
+  {
+    id: "hatchback",
+    category: "Hatchback",
+    transmission: "Manual / Automatic",
+    startingFrom: "₹999",
+    upTo: "₹1,499",
+    filterKey: "Hatchback",
+  },
+  {
+    id: "sedan",
+    category: "Sedan",
+    transmission: "Manual / Automatic",
+    startingFrom: "₹1,499",
+    upTo: "₹1,999",
+    filterKey: "Sedan",
+  },
+  {
+    id: "suv",
+    category: "SUV",
+    transmission: "Manual / Automatic",
+    startingFrom: "₹1,999",
+    upTo: "₹2,999",
+    filterKey: "Compact SUV",
+  },
+  {
+    id: "premium-luxury",
+    category: "Premium / Luxury Cars",
+    transmission: "Automatic",
+    startingFrom: "₹2,999",
+    upTo: "₹3,500",
+    filterKey: "7-Seater",
+  },
+];
+
+export const SELF_DRIVE_HIGHLIGHTS = [
+  { id: "well-maintained", label: "Well Maintained Cars", icon: "ShieldCheck" },
+  { id: "flexible-options", label: "Flexible Rental Options", icon: "Settings" },
+  { id: "insurance-included", label: "Insurance Included", icon: "FileCheck2" },
+  { id: "roadside-support", label: "24/7 Roadside Support", icon: "LifeBuoy" },
+] as const;
+
+export const DRIVER_STARTING_PRICE = "₹350/-";
+
+export const DRIVER_TRIP_PACKAGES: DriverTripPackage[] = [
+  {
+    id: "short-duration",
+    service: "Short Duration",
+    subtitle: "Upto 2 Hours",
+    startingFrom: "₹350",
+    upTo: "₹500",
+  },
+  {
+    id: "4-hours",
+    service: "4 Hours",
+    subtitle: "Within City",
+    startingFrom: "₹500",
+    upTo: "₹800",
+  },
+  {
+    id: "8-hours",
+    service: "8 Hours",
+    subtitle: "Within City",
+    startingFrom: "₹800",
+    upTo: "₹1,200",
+  },
+  {
+    id: "12-hours",
+    service: "12 Hours",
+    subtitle: "Within City",
+    startingFrom: "₹1,200",
+    upTo: "₹1,600",
+  },
+];
+
+export const DRIVER_QUALITIES = [
+  "3+ Years Driving Experience",
+  "Manual & Automatic Cars Driving",
+  "Hyderabad Twin Cities Route Knowledge",
+  "Local & Outstation Services",
+  "Professional, Punctual & Well Behaved",
+] as const;
+
+export const BRAND_PROMISE_ITEMS = [
+  { id: "self-drive-freedom", label: "Self Drive Freedom", icon: "CarFront" },
+  { id: "professional-drivers", label: "Professional Drivers", icon: "UserCheck" },
+  { id: "safe-reliable", label: "Safe & Reliable", icon: "ShieldCheck" },
+  { id: "affordable-pricing", label: "Affordable Pricing", icon: "Wallet" },
+  { id: "support-247", label: "24/7 Customer Support", icon: "Headphones" },
+] as const;
+
+export const FOOTER_TRUST_BADGES = [
+  { id: "area", label: "Hyderabad Twin Cities", icon: "MapPin" },
+  { id: "customers", label: "Thousands of Happy Customers", icon: "Users" },
+  { id: "quality", label: "Quality Service You Can Trust", icon: "Star" },
+] as const;
 
 export const WHY_CHOOSE_FEATURES = [
   {

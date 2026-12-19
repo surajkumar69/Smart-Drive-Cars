@@ -2,14 +2,30 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { CarFront } from "lucide-react";
 import {
+  CarFront,
+  FileCheck2,
+  LifeBuoy,
+  Settings,
+  ShieldCheck,
+} from "lucide-react";
+import {
+  SELF_DRIVE_CATEGORIES,
+  SELF_DRIVE_HIGHLIGHTS,
+  SELF_DRIVE_STARTING_PRICE,
   VEHICLE_CATEGORIES,
   VEHICLES,
   type Vehicle,
   type VehicleCategory,
 } from "@/data/business";
 import { WhatsAppButton } from "./WhatsAppButton";
+
+const HIGHLIGHT_ICONS = {
+  ShieldCheck,
+  Settings,
+  FileCheck2,
+  LifeBuoy,
+} as const;
 
 function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
   const [imageError, setImageError] = useState(false);
@@ -161,6 +177,120 @@ export function FleetSection() {
           <span className="text-xs font-semibold tracking-[0.16em] text-[#151515] uppercase">
             24-Hour Rental Pricing
           </span>
+        </div>
+
+        {/* Self-Drive Category Price Guide (Wide Range Starting From ₹999/-) */}
+        <div className="scroll-reveal mt-16 border border-[#E5E5E5] bg-white">
+          <div className="flex flex-col justify-between gap-4 border-b border-[#E5E5E5] bg-[#151515] px-6 py-5 text-white sm:flex-row sm:items-center sm:px-8">
+            <div>
+              <p className="text-[11px] font-semibold tracking-[0.2em] text-[#E50914] uppercase">
+                Self Drive Cars Rate Guide
+              </p>
+              <h3 className="mt-1 font-display text-xl font-bold text-white sm:text-2xl">
+                Wide Range of Well Maintained Cars
+              </h3>
+            </div>
+            <div className="inline-flex items-baseline gap-2 bg-[#E50914] px-4 py-2">
+              <span className="text-[11px] font-semibold tracking-[0.14em] text-white/90 uppercase">
+                Starting From
+              </span>
+              <span className="font-display text-xl font-extrabold text-white tabular-nums">
+                {SELF_DRIVE_STARTING_PRICE}
+              </span>
+            </div>
+          </div>
+
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="Self drive car category pricing ranges"
+            className="pricing-table-wrapper"
+          >
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="border-b border-[#E5E5E5] bg-[#F6F6F6]">
+                  <th
+                    scope="col"
+                    className="px-6 py-3.5 text-xs font-semibold tracking-[0.16em] text-[#525252] uppercase sm:px-8"
+                  >
+                    Car Category
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-6 py-3.5 text-right text-xs font-semibold tracking-[0.16em] text-[#525252] uppercase"
+                  >
+                    Starting From
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-6 py-3.5 text-right text-xs font-semibold tracking-[0.16em] text-[#525252] uppercase sm:px-8"
+                  >
+                    Up To
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E5E5E5]">
+                {SELF_DRIVE_CATEGORIES.map((row) => (
+                  <tr
+                    key={row.id}
+                    className="transition-colors hover:bg-[#F6F6F6]"
+                  >
+                    <th scope="row" className="px-6 py-4 sm:px-8">
+                      <span className="block font-display text-base font-bold text-[#151515]">
+                        {row.category}
+                      </span>
+                      <span className="mt-0.5 block text-xs font-normal text-[#6B6B6B]">
+                        {row.transmission}
+                      </span>
+                    </th>
+                    <td className="px-6 py-4 text-right whitespace-nowrap">
+                      <span className="font-display text-lg font-extrabold text-[#151515] tabular-nums">
+                        {row.startingFrom}
+                      </span>
+                      <span className="ml-1 text-xs font-medium text-[#E50914]">
+                        / Day
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 text-right whitespace-nowrap sm:px-8">
+                      <span className="font-display text-lg font-extrabold text-[#151515] tabular-nums">
+                        {row.upTo}
+                      </span>
+                      <span className="ml-1 text-xs font-medium text-[#E50914]">
+                        / Day
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* 4 Self-Drive Highlights */}
+          <div className="grid grid-cols-2 border-t border-[#E5E5E5] bg-[#F6F6F6] lg:grid-cols-4">
+            {SELF_DRIVE_HIGHLIGHTS.map((item, idx) => {
+              const Icon = HIGHLIGHT_ICONS[item.icon];
+              return (
+                <div
+                  key={item.id}
+                  className={`flex items-center gap-3 px-5 py-4 sm:px-6 ${
+                    idx % 2 === 1 ? "border-l border-[#E5E5E5]" : ""
+                  } ${
+                    idx >= 2
+                      ? "border-t border-[#E5E5E5] lg:border-t-0 lg:border-l"
+                      : ""
+                  }`}
+                >
+                  <Icon
+                    className="h-5 w-5 shrink-0 text-[#E50914]"
+                    aria-hidden="true"
+                  />
+                  <span className="text-xs font-bold tracking-wide text-[#151515] uppercase">
+                    {item.label}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

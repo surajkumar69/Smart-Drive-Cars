@@ -29,12 +29,14 @@ export const metadata: Metadata = {
     template: "%s | Smart Drive Cars",
   },
   description:
-    "Smart Drive Cars offers self-drive car rentals with clear 24-hour pricing and professional local & outstation car driver services. Drive Smarter. Go Further.",
+    "Smart Drive Cars offers self-drive car rentals starting from ₹999/day and professional car driver services starting from ₹350/trip across Hyderabad Twin Cities. Drive Smarter. Go Further.",
   keywords: [
     "Smart Drive Cars",
+    "Self Drive Car Rental Hyderabad",
     "Self Drive Car Rental",
     "Car Rental Services",
     "Self Drive Cars",
+    "Car Driver Services Hyderabad",
     "Car Driver Services",
     "Local Driver Services",
     "Outstation Driver Services",
@@ -91,6 +93,7 @@ const structuredData = {
   image: `${BUSINESS.siteUrl}/images/hero-automotive.jpg`,
   logo: `${BUSINESS.siteUrl}${BUSINESS.logo}`,
   hasMap: BUSINESS.mapsUrl,
+  areaServed: BUSINESS.serviceArea,
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Self Drive Cars & Driver Services",
