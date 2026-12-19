@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-red: #E50914;
+  --color-brand-red-dark: #C20710;
+  --color-charcoal: #151515;
+  --color-charcoal-soft: #1F1F1F;
+  --color-charcoal-border: #2C2C2C;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F6F6F6;
+  --color-surface-studio: #F3F3F3;
+  --color-ink-primary: #151515;
+  --color-ink-secondary: #525252;
+  --color-ink-muted: #6B6B6B;
+  --color-border-subtle: #E5E5E5;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --brand-red: #E50914;
+  --brand-red-dark: #C20710;
+  --charcoal: #151515;
+  --header-height: 5rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+  background-color: #FFFFFF;
+  color: #151515;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  background-color: #FFFFFF;
+  color: #151515;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Native popover styling & fallback compatibility */
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+.mobile-nav-popover {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.9rem;
+  inset-inline-end: 1rem;
+  inline-size: min(88dvw, 22rem);
+  max-inline-size: calc(100dvw - 2rem);
+  max-block-size: calc(100dvh - 6rem);
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  background: #FFFFFF;
+  color: #151515;
+  border: 1px solid #E5E5E5;
+  box-shadow: 0 24px 60px rgb(21 21 21 / 0.16);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-nav-popover {
+    opacity: 0;
+    translate: 0 -0.5rem;
+    transition:
+      opacity 0.2s ease-out,
+      translate 0.2s ease-out,
+      display 0.2s ease-out,
+      overlay 0.2s ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  .mobile-nav-popover:is(:popover-open, .\:popover-open) {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .mobile-nav-popover:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+}
+
+.mobile-nav-popover::backdrop {
+  background: rgb(21 21 21 / 0.35);
+}
+
+/* Subtle architectural grid background for location placeholder (pure charcoal/white/red) */
+.map-grid-pattern {
+  background-color: #151515;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to right, rgb(255 255 255 / 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+
+/* Scroll-driven reveal animation (compositor-only, progressive enhancement) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes reveal-up {
+      from {
+        opacity: 0.2;
+        translate: 0 18px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    .scroll-reveal {
+      animation: reveal-up auto cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+  }
+}
+
+/* Subtle hero entrance animation */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-fade-up {
+    from {
+      opacity: 0;
+      translate: 0 16px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  .hero-animate {
+    animation: hero-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-animate-delay-1 {
+    animation: hero-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  }
+
+  .hero-animate-delay-2 {
+    animation: hero-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+}
+
+/* Focus visible styling */
+:focus-visible {
+  outline: 2px solid #E50914;
+  outline-offset: 2px;
+}
+
+/* Selection styling matching brand identity */
+::selection {
+  background-color: #E50914;
+  color: #FFFFFF;
+}
+
+/* Responsive table styling per modern web guidance */
+.pricing-table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
