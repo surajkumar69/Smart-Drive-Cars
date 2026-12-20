@@ -200,6 +200,18 @@ export const VEHICLES: Vehicle[] = [
     image: "/images/rumion-ertiga-white.jpg",
     alt: "White Toyota Rumion / Maruti Ertiga 7-seater MPV available for self-drive car rental",
   },
+  {
+    id: "maruti-brezza-silver",
+    name: "Maruti Suzuki Brezza",
+    variant: "Silver",
+    displayName: "Maruti Suzuki Brezza (Silver)",
+    category: "Compact SUV",
+    price: 2299,
+    priceFormatted: "₹2,299",
+    rentalLabel: "24 Hours",
+    image: "/images/brezza-silver.jpg",
+    alt: "Silver Maruti Suzuki Brezza compact SUV available for self-drive car rental",
+  },
 ];
 
 export const VEHICLE_CATEGORIES: VehicleCategory[] = [

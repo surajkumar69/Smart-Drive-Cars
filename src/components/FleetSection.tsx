@@ -44,7 +44,7 @@ function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
             src={vehicle.image}
             alt={vehicle.alt}
             fill
-            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             onError={() => setImageError(true)}
             className="object-cover object-center transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
           />
@@ -161,7 +161,7 @@ export function FleetSection() {
         </div>
 
         {/* Fleet Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filteredVehicles.map((vehicle) => (
             <VehicleCard key={vehicle.id} vehicle={vehicle} />
           ))}
